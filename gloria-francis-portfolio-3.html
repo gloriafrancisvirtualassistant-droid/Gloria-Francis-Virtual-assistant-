@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gloria Francis — Virtual Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf7f2;
+    --warm-white: #f5f0e8;
+    --charcoal: #1a1814;
+    --mid: #4a4540;
+    --gold: #b8965a;
+    --gold-light: #d4af78;
+    --soft: #8a7f75;
+    --border: rgba(184,150,90,0.2);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--cream); color: var(--charcoal); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+  nav { position: fixed; top:0; left:0; right:0; z-index:100; padding: 1.2rem 2.5rem; display: flex; justify-content: space-between; align-items: center; background: rgba(250,247,242,0.93); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--charcoal); text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { text-decoration: none; color: var(--mid); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--gold); }
+
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 8rem 5rem 5rem; gap: 5rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -20%; right: -10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(184,150,90,0.08) 0%, transparent 70%); pointer-events: none; }
+  .hero-text { animation: fadeUp 1s ease both; }
+  .hero-tag { display: inline-block; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); padding: 0.4rem 1rem; margin-bottom: 1.8rem; }
+  .hero-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 6vw, 5rem); font-weight: 300; line-height: 1.05; margin-bottom: 1rem; }
+  .hero-name em { font-style: italic; color: var(--gold); }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 300; color: var(--soft); margin-bottom: 1.5rem; font-style: italic; }
+  .hero-bio { font-size: 0.95rem; line-height: 1.9; color: var(--mid); max-width: 480px; margin-bottom: 2.5rem; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--gold); color: #fff; padding: 0.85rem 2rem; text-decoration: none; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.3s, transform 0.2s; display: inline-block; }
+  .btn-primary:hover { background: var(--charcoal); transform: translateY(-2px); }
+  .btn-outline { border: 1px solid var(--charcoal); color: var(--charcoal); padding: 0.85rem 2rem; text-decoration: none; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; transition: all 0.3s; display: inline-block; }
+  .btn-outline:hover { background: var(--charcoal); color: #fff; }
+
+  .hero-image-wrap { animation: fadeUp 1s 0.3s ease both; }
+  .hero-img-frame { position: relative; width: 100%; max-width: 420px; margin: 0 auto; }
+  .hero-img-frame::before { content: ''; position: absolute; top: 20px; left: 20px; right: -20px; bottom: -20px; border: 1px solid var(--gold); z-index: 0; }
+  .hero-img-frame img { width: 100%; height: 520px; object-fit: cover; object-position: top center; position: relative; z-index: 1; display: block; }
+  .hero-img-frame .img-placeholder { width: 100%; height: 520px; background: linear-gradient(135deg, #2a2520 0%, #3a3028 100%); position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-style: italic; }
+  .hero-stats { position: absolute; bottom: -30px; right: -30px; background: var(--charcoal); color: #fff; padding: 1.5rem; z-index: 2; min-width: 150px; }
+  .hero-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--gold); display: block; line-height: 1; }
+  .hero-stat-label { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-top: 0.3rem; display: block; }
+
+  .stats-bar { background: var(--charcoal); padding: 3rem 5rem; display: flex; justify-content: space-around; gap: 2rem; flex-wrap: wrap; }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; color: var(--gold); font-weight: 300; display: block; }
+  .stat-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 0.3rem; }
+
+  section { padding: 6rem 5rem; }
+  .section-tag { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; display: block; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.15; margin-bottom: 1rem; }
+  .section-line { width: 60px; height: 1px; background: var(--gold); margin-bottom: 3rem; }
+
+  #services { background: var(--warm-white); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2px; }
+  .service-card { background: var(--cream); padding: 2.5rem; border-top: 3px solid transparent; transition: border-color 0.3s, transform 0.3s; }
+  .service-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .service-icon { font-size: 1.8rem; margin-bottom: 1.2rem; }
+  .service-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; margin-bottom: 0.8rem; }
+  .service-desc { font-size: 0.88rem; line-height: 1.8; color: var(--soft); }
+
+  .portfolio-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-bottom: 4rem; }
+  .portfolio-intro p { font-size: 0.95rem; line-height: 1.9; color: var(--mid); padding-top: 3.5rem; }
+  .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+  .portfolio-item { position: relative; overflow: hidden; background: var(--charcoal); aspect-ratio: 4/3; cursor: pointer; }
+  .portfolio-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; display: block; }
+  .portfolio-item:hover img { transform: scale(1.06); }
+  .portfolio-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,24,20,0.92) 0%, transparent 55%); opacity: 0; transition: opacity 0.4s; display: flex; align-items: flex-end; padding: 1.5rem; }
+  .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+  .portfolio-label { color: #fff; font-size: 0.85rem; }
+  .portfolio-label strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; margin-bottom: 0.2rem; color: var(--gold-light); }
+
+  #certificates { background: var(--warm-white); }
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+  .cert-card { background: var(--cream); overflow: hidden; border: 1px solid var(--border); transition: box-shadow 0.3s, transform 0.3s; }
+  .cert-card:hover { box-shadow: 0 12px 40px rgba(184,150,90,0.15); transform: translateY(-4px); }
+  .cert-img { width: 100%; height: 180px; object-fit: cover; object-position: top; display: block; border-bottom: 2px solid var(--gold); }
+  .cert-info { padding: 1.2rem; }
+  .cert-title { font-family: 'Cormorant Garamond', serif; font-size: 1rem; margin-bottom: 0.3rem; line-height: 1.3; }
+  .cert-org { font-size: 0.73rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .experience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .exp-item { padding: 2rem; border-left: 2px solid var(--border); transition: border-color 0.3s; }
+  .exp-item:hover { border-color: var(--gold); }
+  .exp-period { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .exp-role { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; margin-bottom: 0.3rem; }
+  .exp-company { font-size: 0.88rem; color: var(--soft); margin-bottom: 0.8rem; font-style: italic; }
+  .exp-desc { font-size: 0.85rem; line-height: 1.8; color: var(--mid); }
+
+  #skills { background: var(--charcoal); color: #fff; }
+  #skills .section-title { color: #fff; }
+  #skills .section-tag { color: var(--gold-light); }
+  .skills-container { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .skill-group-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--gold-light); margin-bottom: 1.5rem; font-style: italic; }
+  .skill-item { margin-bottom: 1.2rem; }
+  .skill-name { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.5rem; color: rgba(255,255,255,0.8); }
+  .skill-bar { height: 2px; background: rgba(255,255,255,0.1); }
+  .skill-fill { height: 100%; background: var(--gold); }
+
+  #achievements { background: var(--warm-white); }
+  .achieve-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+  .achieve-card { padding: 2rem; background: var(--cream); text-align: center; border-bottom: 2px solid transparent; transition: border-color 0.3s; }
+  .achieve-card:hover { border-color: var(--gold); }
+  .achieve-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .achieve-title { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; margin-bottom: 0.5rem; }
+  .achieve-desc { font-size: 0.82rem; color: var(--soft); line-height: 1.7; }
+
+  #contact { background: var(--charcoal); color: #fff; text-align: center; }
+  #contact .section-title { color: #fff; }
+  #contact .section-tag { color: var(--gold-light); }
+  #contact .section-line { margin: 1rem auto 2rem; }
+  .contact-lead { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-style: italic; color: rgba(255,255,255,0.6); margin-bottom: 3rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+  .contact-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 3rem; }
+  .contact-link { display: flex; align-items: center; gap: 0.6rem; color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+  .contact-link:hover { color: var(--gold-light); }
+
+  footer { background: #0f0e0c; color: rgba(255,255,255,0.3); text-align: center; padding: 1.5rem; font-size: 0.78rem; letter-spacing: 0.1em; }
+  footer span { color: var(--gold); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.2rem; }
+    .nav-links { gap: 0.8rem; }
+    .nav-links a { font-size: 0.65rem; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; gap: 3rem; }
+    .hero-image-wrap { order: -1; }
+    .hero-img-frame img, .hero-img-frame .img-placeholder { height: 380px; }
+    .hero-stats { right: 0; bottom: -20px; }
+    section { padding: 4rem 1.5rem; }
+    .stats-bar { padding: 2.5rem 1.5rem; }
+    .experience-grid, .skills-container, .portfolio-intro { grid-template-columns: 1fr; }
+    .portfolio-intro p { padding-top: 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Gloria Francis</a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <span class="hero-tag">Virtual Assistant · Kaduna, Nigeria</span>
+    <h1 class="hero-name">Gloria <em>Francis</em></h1>
+    <p class="hero-title">Your Partner in Productivity & Organisation</p>
+    <p class="hero-bio">A results-driven Virtual Assistant with 8+ years of professional experience across administration, event coordination, research, and digital organisation. I help entrepreneurs and businesses reclaim their time — so they can focus on what truly matters.</p>
+    <div class="hero-cta">
+      <a href="mailto:gloriafrancisvirtualassistant@gmail.com" class="btn-primary">Hire Me</a>
+      <a href="#portfolio" class="btn-outline">View Work</a>
+    </div>
+  </div>
+  <div class="hero-image-wrap">
+    <div class="hero-img-frame">
+      <img src="Gloria_profile_image" alt="Gloria Francis" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="img-placeholder" style="display:none;">GF</div>
+      <div class="hero-stats">
+        <span class="hero-stat-num">8+</span>
+        <span class="hero-stat-label">Years Experience</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item reveal"><span class="stat-num">8+</span><span class="stat-label">Years of Experience</span></div>
+  <div class="stat-item reveal"><span class="stat-num">20+</span><span class="stat-label">Clients Served</span></div>
+  <div class="stat-item reveal"><span class="stat-num">3</span><span class="stat-label">Events Organised</span></div>
+  <div class="stat-item reveal"><span class="stat-num">100+</span><span class="stat-label">Girls Impacted</span></div>
+  <div class="stat-item reveal"><span class="stat-num">2</span><span class="stat-label">Books Published</span></div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <span class="section-tag reveal">What I Offer</span>
+  <h2 class="section-title reveal">Services Tailored<br>to Your Needs</h2>
+  <div class="section-line reveal"></div>
+  <div class="services-grid">
+    <div class="service-card reveal"><div class="service-icon">📅</div><h3 class="service-name">Calendar & Schedule Management</h3><p class="service-desc">Organising appointments, meetings, and daily schedules using Google Calendar, Doodle, and Airtable so nothing falls through the cracks.</p></div>
+    <div class="service-card reveal"><div class="service-icon">📧</div><h3 class="service-name">Email & Inbox Management</h3><p class="service-desc">Handling your inbox, drafting professional responses, following up with clients, and keeping all communications organised and timely.</p></div>
+    <div class="service-card reveal"><div class="service-icon">🔍</div><h3 class="service-name">Research & Reporting</h3><p class="service-desc">Conducting comprehensive market research, competitor analysis, and producing clear professional reports to support business decisions.</p></div>
+    <div class="service-card reveal"><div class="service-icon">📱</div><h3 class="service-name">Social Media Management</h3><p class="service-desc">Creating and managing content calendars, scheduling posts, and growing your online presence with strategic, consistent content.</p></div>
+    <div class="service-card reveal"><div class="service-icon">🎯</div><h3 class="service-name">Lead Generation</h3><p class="service-desc">Identifying targeted prospect lists, researching potential clients, and supporting your sales pipeline with organised, actionable data.</p></div>
+    <div class="service-card reveal"><div class="service-icon">🎪</div><h3 class="service-name">Event Planning & Coordination</h3><p class="service-desc">End-to-end event management from planning and vendor coordination to on-the-day execution. 4+ years of hands-on experience.</p></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" style="background: var(--cream);">
+  <div class="portfolio-intro">
+    <div>
+      <span class="section-tag reveal">My Work</span>
+      <h2 class="section-title reveal">Portfolio &<br>Work Samples</h2>
+      <div class="section-line reveal"></div>
+    </div>
+    <p class="reveal">Real work, real results. These are samples from actual client projects — research reports, content calendars, event planning documents, lead generation sheets, and more — demonstrating the quality and breadth of my virtual assistance work.</p>
+  </div>
+  <div class="portfolio-grid">
+    <div class="portfolio-item reveal">
+      <img src="comprehensive_research.jpg" alt="Comparative Research Report">
+      <div class="portfolio-overlay"><div class="portfolio-label"><strong>Comparative Research Report</strong>Best Scheduling Apps for Online Fitness Coaches</div></div>
+    </div>
+    <div class="portfolio-item reveal">
+      <img src="content_calendar_airtable.jpg" alt="Content Calendar Airtable">
+      <div class="portfolio-overlay"><div class="portfolio-label"><strong>Content Calendar — Airtable</strong>Social Media Strategy & Planning</div></div>
+    </div>
+    <div class="portfolio-item reveal">
+      <img src="content_Calender.jpg" alt="Social Media Calendar">
+      <div class="portfolio-overlay"><div class="portfolio-label"><strong>Social Media Calendar</strong>Keep Girls in School Campaign</div></div>
+    </div>
+    <div class="portfolio-item reveal">
+      <img src="doodle_marketing_team_meeting_schedule.jpg" alt="Meeting Schedule">
+      <div class="portfolio-overlay"><div class="portfolio-label"><strong>Meeting Scheduling — Doodle</strong>Marketing Team Coordination</div></div>
+    </div>
+    <div class="portfolio-item reveal">
+      <img src="event_planning_for_Keep_Girls_in_school_campaign_event.jpg" alt="Event Planning">
+      <div class="portfolio-overlay"><div class="portfolio-label"><strong>Event Planning Spreadsheet</strong>Keep Girls in School Campaign</div></div>
+    </div>
+    <div class="portfolio-item reveal">
+      <img src="lead_generation_worksample.jpg" alt="Lead Generation">
+      <div class="portfolio-overlay"><div class="portfolio-label"><strong>Lead Generation Sheet</strong>Targeted Prospect Research</div></div>
+    </div>
+    <div class="portfolio-item reveal">
+      <img src="IMG-20260506-WA0288.jpg" alt="Work Sample">
+      <div class="portfolio-overlay"><div class="portfolio-label"><strong>Additional Work Sample</strong>Virtual Assistant Project</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+  <span class="section-tag reveal">Credentials</span>
+  <h2 class="section-title reveal">Certifications &<br>Recognition</h2>
+  <div class="section-line reveal"></div>
+  <div class="cert-grid">
+    <div class="cert-card reveal">
+      <img src="VA_skills_udemy_certificate.jpg" class="cert-img" alt="Udemy VA Certificate">
+      <div class="cert-info"><p class="cert-title">Must-Have Skills for Virtual Assistants</p><p class="cert-org">Udemy · Feb 2026</p></div>
+    </div>
+    <div class="cert-card reveal">
+      <img src="ADBI_CERTIFICATE.png" class="cert-img" alt="ADBI Certificate">
+      <div class="cert-info"><p class="cert-title">Addressing Gender Gaps in Vaccination — Life-Course Approach</p><p class="cert-org">ADBI Institute · July 2023</p></div>
+    </div>
+    <div class="cert-card reveal">
+      <img src="hp_certificate.png" class="cert-img" alt="HP Certificate">
+      <div class="cert-info"><p class="cert-title">Starting a Small Business</p><p class="cert-org">HP LIFE Foundation · May 2023</p></div>
+    </div>
+    <div class="cert-card reveal">
+      <img src="worldhealth_organization_certificate.png" class="cert-img" alt="WHO Certificate">
+      <div class="cert-info"><p class="cert-title">Hypothesis-Driven Approach — Health Emergencies Programme</p><p class="cert-org">World Health Organization · OpenWHO</p></div>
+    </div>
+    <div class="cert-card reveal">
+      <img src="certificate_of_participation_kadcity.png" class="cert-img" alt="KadCity Certificate">
+      <div class="cert-info"><p class="cert-title">KadCity Cleanup 2.0 — World Earth Day Participation</p><p class="cert-org">Kaduna Capital Territory Authority · April 2023</p></div>
+    </div>
+    <div class="cert-card reveal">
+      <img src="speaker_certificate_.jpg" class="cert-img" alt="Speaker Certificate">
+      <div class="cert-info"><p class="cert-title">Guest Speaker — 2nd Reverence Respect Global Conference</p><p class="cert-org">ESWP / TAPN2U Peace Partner · Jan 2024</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background: var(--cream);">
+  <span class="section-tag reveal">Career Journey</span>
+  <h2 class="section-title reveal">8+ Years of<br>Professional Experience</h2>
+  <div class="section-line reveal"></div>
+  <div class="experience-grid">
+    <div class="exp-item reveal"><p class="exp-period">2017 — 2022</p><h3 class="exp-role">Sales Representative</h3><p class="exp-company">Leednetz Aquarium · Kaduna, Nigeria</p><p class="exp-desc">Managed client relationships, handled sales operations, and maintained business records across a 5-year tenure. Built strong foundations in customer service and professional communication.</p></div>
+    <div class="exp-item reveal"><p class="exp-period">2022 — 2023</p><h3 class="exp-role">Personal Assistant & Secretary</h3><p class="exp-company">Arewa Pot</p><p class="exp-desc">Provided executive support, managed complex schedules, coordinated correspondence, and maintained administrative operations for smooth business functioning.</p></div>
+    <div class="exp-item reveal"><p class="exp-period">2021 — 2023</p><h3 class="exp-role">Public Relations Officer (PRO)</h3><p class="exp-company">Hilltop Creative Arts Foundation</p><p class="exp-desc">Managed public communications, coordinated outreach campaigns, and represented the foundation at events and in media engagements.</p></div>
+    <div class="exp-item reveal"><p class="exp-period">2021 — 2024</p><h3 class="exp-role">Sales Agent & Customer Care Representative</h3><p class="exp-company">Bookchainbook</p><p class="exp-desc">Provided customer support, handled sales enquiries, and contributed to growing the platform's community through strong communication and follow-through.</p></div>
+    <div class="exp-item reveal"><p class="exp-period">Ongoing</p><h3 class="exp-role">Manager</h3><p class="exp-company">House of Africa Fashion & House of Africa Cosmetics</p><p class="exp-desc">Overseeing daily operations, managing teams, coordinating client relationships, and driving business development for two thriving African brands.</p></div>
+    <div class="exp-item reveal"><p class="exp-period">Ongoing</p><h3 class="exp-role">Campaign Coordinator</h3><p class="exp-company">Keep Girls in School Campaign</p><p class="exp-desc">Coordinating impactful advocacy events and community campaigns supporting girl child education in Northern Nigeria — directly impacting over 100 girls.</p></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <span class="section-tag reveal">Expertise</span>
+  <h2 class="section-title reveal">Skills & Tools</h2>
+  <div class="section-line reveal"></div>
+  <div class="skills-container">
+    <div class="reveal">
+      <p class="skill-group-title">Core VA Skills</p>
+      <div class="skill-item"><div class="skill-name"><span>Calendar & Schedule Management</span><span>95%</span></div><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><span>Email & Inbox Management</span><span>92%</span></div><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><span>Research & Report Writing</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><span>Lead Generation</span><span>88%</span></div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><span>Event Planning & Coordination</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><span>Social Media Management</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+    </div>
+    <div class="reveal">
+      <p class="skill-group-title">Tools & Platforms</p>
+      <div class="skill-item"><div class="skill-name"><span>Google Workspace (Docs, Sheets, Calendar)</span><span>95%</span></div><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><span>Airtable</span><span>88%</span></div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><span>Doodle (Meeting Scheduling)</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><span>Canva & Content Creation</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><span>Microsoft Office Suite</span><span>88%</span></div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><span>Customer Relations & Communication</span><span>95%</span></div><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <span class="section-tag reveal">Highlights</span>
+  <h2 class="section-title reveal">Achievements &<br>Notable Milestones</h2>
+  <div class="section-line reveal"></div>
+  <div class="achieve-grid">
+    <div class="achieve-card reveal"><div class="achieve-icon">✍️</div><h3 class="achieve-title">Published Author</h3><p class="achieve-desc">Published 2 books: <em>Ilimi</em> — advocating for girl child education in Northern Nigeria — and <em>Let Time Heal You</em>.</p></div>
+    <div class="achieve-card reveal"><div class="achieve-icon">🌍</div><h3 class="achieve-title">Global Youth Ambassador</h3><p class="achieve-desc">Served as a Global Youth Ambassador from 2024 to 2026, representing young voices on international platforms.</p></div>
+    <div class="achieve-card reveal"><div class="achieve-icon">🏛️</div><h3 class="achieve-title">Model UN Ambassador</h3><p class="achieve-desc">Participated as a Model United Nations Ambassador in 2021, developing diplomacy, research, and public speaking skills.</p></div>
+    <div class="achieve-card reveal"><div class="achieve-icon">🎤</div><h3 class="achieve-title">International Guest Speaker</h3><p class="achieve-desc">Recognised speaker at the 2nd Reverence Respect Global Conference — an ESWP & TAPN2U Peace Partner collaboration, Jan 2024.</p></div>
+    <div class="achieve-card reveal"><div class="achieve-icon">👧</div><h3 class="achieve-title">Girl Child Advocate</h3><p class="achieve-desc">Directly impacted 100+ girls through the Keep Girls in School Campaign with events and community outreach across Northern Nigeria.</p></div>
+    <div class="achieve-card reveal"><div class="achieve-icon">🎭</div><h3 class="achieve-title">Event Organiser</h3><p class="achieve-desc">Hosted 3 events including Poetry Night with Givia (2023 & 2025) and the Kaduna Poetry Party — celebrating arts and culture.</p></div>
+    <div class="achieve-card reveal"><div class="achieve-icon">🏆</div><h3 class="achieve-title">2nd Runner-Up</h3><p class="achieve-desc">Achieved 2nd runner-up position at Freedom Vibes Academy, demonstrating competitive excellence.</p></div>
+    <div class="achieve-card reveal"><div class="achieve-icon">💼</div><h3 class="achieve-title">Member of ForbesBLK</h3><p class="achieve-desc">Active member of ForbesBLK — a global community empowering Black entrepreneurs and professionals.</p></div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="background: var(--cream);">
+  <span class="section-tag reveal">Academic Background</span>
+  <h2 class="section-title reveal">Education</h2>
+  <div class="section-line reveal"></div>
+  <div class="exp-item reveal" style="max-width: 500px; border-left: 2px solid var(--gold);">
+    <p class="exp-period">2019 — 2025</p>
+    <h3 class="exp-role">B.Sc. Political Science</h3>
+    <p class="exp-company">Awaiting Result</p>
+    <p class="exp-desc">Undergraduate studies in Political Science — building strong foundations in research, critical analysis, governance, and communication. All of which enrich and elevate my work as a Virtual Assistant.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <span class="section-tag">Get in Touch</span>
+  <h2 class="section-title">Let's Work Together</h2>
+  <div class="section-line"></div>
+  <p class="contact-lead">Ready to delegate, streamline, and grow? I'm here to help you work smarter.</p>
+  <div class="contact-links">
+    <a href="mailto:gloriafrancisvirtualassistant@gmail.com" class="contact-link">✉️ &nbsp;gloriafrancisvirtualassistant@gmail.com</a>
+    <a href="tel:+2347085467160" class="contact-link">📞 &nbsp;+234 708 546 7160</a>
+  </div>
+  <a href="mailto:gloriafrancisvirtualassistant@gmail.com" class="btn-primary">Send Me a Message</a>
+</section>
+
+<footer>© 2026 <span>Gloria Francis</span> — Virtual Assistant · All Rights Reserved</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
